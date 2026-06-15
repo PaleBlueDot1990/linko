@@ -43,6 +43,7 @@ func newServer(store store.Store, port int, cancel context.CancelFunc) *server {
 }
 
 func (s *server) start() error {
+	fmt.Printf("Linko is running on http://localhost%s\n", s.httpServer.Addr)
 	ln, err := net.Listen("tcp", s.httpServer.Addr)
 	if err != nil {
 		return err
@@ -54,6 +55,7 @@ func (s *server) start() error {
 }
 
 func (s *server) shutdown(ctx context.Context) error {
+	fmt.Printf("Linko is shutting down\n")
 	return s.httpServer.Shutdown(ctx)
 }
 
